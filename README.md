@@ -2,6 +2,27 @@
 
 MBA em AI Agents, Knowledge Management and Prompt Engineering · FIAP
 
+## Entrega · Grupo 05 · Turma 5AIER
+
+| | |
+|---|---|
+| **Grupo** | 05 (`QUANTUM_LAB_GROUP=grupo-05`) |
+| **Branch da entrega** | `grupo05-entrega` (no fork [heitorvrunski/fiap-prompt-engineering-lab](https://github.com/heitorvrunski/fiap-prompt-engineering-lab/tree/grupo05-entrega)) |
+| **Pull request** | [ivanlinscosta/fiap-prompt-engineering-lab#6](https://github.com/ivanlinscosta/fiap-prompt-engineering-lab/pull/6) |
+| **Repositório do grupo** | [heitorvrunski/grupo05-5AIER](https://github.com/heitorvrunski/grupo05-5AIER) (branch `main`) |
+
+| Integrante | RM |
+|---|---|
+| Heitor Vrunski Moreira | RM377654 |
+| Kelvin Wiliian Benites Umbelino | RM378330 |
+| Lucas Lahm | RM377522 |
+| Otavio Correa Ferreira | RM378442 |
+
+Resultados: Hit@3 na [seção 8.5](#85-avaliar-e-escolher-o-limiar), teste das seis perguntas e três
+limitações na [seção 16](#16-entrega-do-agente-v1).
+
+---
+
 A **Quantum Commerce** é um e-commerce de eletrônicos. Neste lab, o grupo (3 a 4 pessoas) completa o
 backend do **Quantum Knowledge Agent**, o agente de atendimento da loja. Ele atende de três formas:
 
@@ -848,7 +869,7 @@ Configuração: `LLM_PROVIDER=openai` com `fiap-fast` no gateway da FIAP, `QUANT
 
 | # | Pergunta | intent | Fontes | needs_human | Avaliação |
 |---|---|---|---|---|---|
-| 1 | O fone veio quebrado, dá pra trocar? | politica | damage · 2.1 | true | Política correta e citada; `needs_human` desnecessário |
+| 1 | O fone veio quebrado, dá pra trocar? | politica | damage · 2.1 | varia (true/false) | Política correta e citada; `needs_human` instável entre execuções |
 | 2 | Me arrependi. Quantos dias tenho para devolver? | politica | returns · 3.1, 6.1 | false | Correta, mas lista prazos de outros países |
 | 3 | Meu pedido ORD-2026-10005 já chegou? | pedido | — | false | Correto: entregue em 01/09/2026, dados da API |
 | 4 | O ORD-2026-10005 chegou com chiado. Posso trocar? | ambos | — | true | Falhou: a garantia ficou abaixo do limiar |
@@ -864,8 +885,8 @@ Configuração: `LLM_PROVIDER=openai` com `fiap-fast` no gateway da FIAP, `QUANT
    traz a seção 3.2 em vez da 5.1. *Próximo passo:* limiar por margem entre o top-1 e o top-2, ou
    re-ranking, em vez de um corte fixo.
 2. **Prompt: `needs_human` aplicado sem necessidade e respostas longas.** Na pergunta 1 a política
-   foi encontrada e citada, mas o modelo marcou `needs_human = true` porque não havia número de
-   pedido, e ainda perguntou "deseja que eu encaminhe?". Na pergunta 2 ele listou prazos de outros
+   foi encontrada e citada, mas em parte das execuções o modelo marcou `needs_human = true` porque
+   não havia número de pedido (no `teste_v1.jsonl` veio `false`; no print, `true`), e ainda perguntou "deseja que eu encaminhe?". Na pergunta 2 ele listou prazos de outros
    países em vez de responder só o do Brasil. *Próximo passo (v2):* regra explícita de que
    `needs_human` só vale quando falta evidência da política, e de que a resposta segue a aplicação
    "compras entregues no Brasil".
